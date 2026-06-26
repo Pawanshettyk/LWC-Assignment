@@ -1,0 +1,161 @@
+<template>
+    <article class="slds-card custom-datatable-card">
+        <!-- Header Section -->
+        <header class="slds-card__header slds-grid slds-grid_vertical-align-center slds-wrap header-container">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 branding-container">
+                <slot name="header">
+                    <h2 class="slds-text-heading_medium card-title">
+                        <lightning-icon icon-name="standard:table" size="small" class="slds-m-right_small title-icon"></lightning-icon>
+                        {tableTitle}
+                    </h2>
+                </slot>
+            </div>
+            
+            <!-- Global Actions: Search and Export -->
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12 actions-container">
+                <div class="slds-grid slds-grid_align-end slds-grid_vertical-align-center slds-wrap search-export-bar">
+                    <template if:true={enableSearch}>
+                        <div class="search-input-wrapper">
+                            <lightning-input
+                                type="search"
+                                variant="label-hidden"
+                                placeholder="Search records..."
+                                value={searchKey}
+                                onchange={handleSearchChange}
+                                class="search-field">
+                            </lightning-input>
+                        </div>
+                    </template>
+                    <template if:true={enableCsvExport}>
+                        <lightning-button
+                            label="Export CSV"
+                            icon-name="utility:download"
+                            onclick={handleCsvExport}
+                            variant="brand"
+                            class="export-btn slds-m-left_small">
+                        </lightning-button>
+                    </template>
+                </div>
+            </div>
+        </header>
+
+        <!-- Body / Datatable Section -->
+        <div class="slds-card__body card-body-container">
+            <!-- Spinner -->
+            <template if:true={isLoading}>
+                <div class="spinner-container">
+                    <lightning-spinner alternative-text="Loading records..." size="medium" variant="brand"></lightning-spinner>
+                </div>
+            </template>
+
+            <!-- Error State -->
+            <template if:true={error}>
+                <div class="slds-notify slds-notify_alert slds-theme_error alert-container slds-m-around_medium" role="alert">
+                    <lightning-icon icon-name="utility:error" size="x-small" variant="inverse" class="slds-m-right_x-small"></lightning-icon>
+                    <h2>{error}</h2>
+                </div>
+            </template>
+
+            <!-- Normal Content -->
+            <template if:false={error}>
+                <template if:true={hasFields}>
+                    <template if:true={hasRecords}>
+                        <div class="datatable-wrapper">
+                            <lightning-datatable
+                                key-field="Id"
+                                data={paginatedData}
+                                columns={columns}
+                                draft-values={draftValues}
+                                sorted-by={sortBy}
+                                sorted-direction={sortDirection}
+                                onsort={handleSort}
+                                onsave={handleSave}
+                                oncancel={handleCancel}
+                                onrowaction={handleRowAction}
+                                class="custom-table">
+                            </lightning-datatable>
+                        </div>
+                    </template>
+
+                    <!-- No Records Found State -->
+                    <template if:false={hasRecords}>
+                        <template if:false={isLoading}>
+                            <div class="empty-state-container slds-align_absolute-center slds-flex_column slds-p-vertical_xx-large">
+                                <lightning-icon icon-name="utility:opened_folder" size="large" class="empty-icon"></lightning-icon>
+                                <p class="slds-m-top_medium empty-title">No Records Found</p>
+                                <p class="slds-text-color_weak empty-subtitle">Try refining your search or filters.</p>
+                            </div>
+                        </template>
+                    </template>
+                </template>
+
+                <!-- Configuration Instruction helper -->
+                <template if:false={hasFields}>
+                    <div class="empty-state-container slds-align_absolute-center slds-flex_column slds-p-vertical_xx-large">
+                        <lightning-icon icon-name="utility:setup" size="large" class="empty-icon"></lightning-icon>
+                        <p class="slds-m-top_medium empty-title">Configuration Required</p>
+                        <p class="slds-text-color_weak empty-subtitle">Please enter a list of field API names (comma-separated) in the Fields property on the right-hand panel.</p>
+                    </div>
+                </template>
+            </template>
+        </div>
+
+        <!-- Footer / Pagination Section -->
+        <footer class="slds-card__footer footer-container">
+            <slot name="footer">
+                <template if:true={hasRecords}>
+                    <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-wrap pagination-bar">
+                        <!-- Left Side: Summary & Page Size Select -->
+                        <div class="slds-col pagination-summary slds-grid slds-grid_vertical-align-center slds-wrap">
+                            <span class="summary-text">Showing {showingStart} - {showingEnd} of {totalCount} records</span>
+                            <div class="page-size-selector slds-m-left_large slds-grid slds-grid_vertical-align-center">
+                                <label class="slds-form-element__label size-label slds-m-right_small">Show</label>
+                                <select class="slds-select size-select" onchange={handlePageSizeChange} value={pageSize}>
+                                    <template for:each={pageSizeOptionsList} for:item="option">
+                                        <option key={option.value} value={option.value}>{option.label}</option>
+                                    </template>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Navigation Buttons -->
+                        <div class="slds-col pagination-navigation slds-grid slds-grid_vertical-align-center">
+                            <lightning-button-icon
+                                icon-name="utility:left"
+                                variant="border-filled"
+                                alternative-text="First Page"
+                                onclick={handleFirstPage}
+                                disabled={isFirstPage}
+                                class="nav-btn slds-m-horizontal_xx-small">
+                            </lightning-button-icon>
+                            <lightning-button
+                                label="Previous"
+                                icon-name="utility:chevronleft"
+                                onclick={handlePrevPage}
+                                disabled={isFirstPage}
+                                class="nav-btn">
+                            </lightning-button>
+                            <span class="page-info slds-m-horizontal_medium">Page {pageNumber} of {totalPages}</span>
+                            <lightning-button
+                                label="Next"
+                                icon-name="utility:chevronright"
+                                icon-position="right"
+                                onclick={handleNextPage}
+                                disabled={isLastPage}
+                                class="nav-btn">
+                            </lightning-button>
+                            <lightning-button-icon
+                                icon-name="utility:right"
+                                variant="border-filled"
+                                alternative-text="Last Page"
+                                onclick={handleLastPage}
+                                disabled={isLastPage}
+                                class="nav-btn slds-m-horizontal_xx-small">
+                            </lightning-button-icon>
+                        </div>
+                    </div>
+                </template>
+            </slot>
+        </footer>
+    </article>
+</template>

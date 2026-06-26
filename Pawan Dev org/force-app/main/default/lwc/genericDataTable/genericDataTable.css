@@ -1,0 +1,191 @@
+:host {
+    /* CSS Custom Properties to override Salesforce's datatable styling dynamically */
+    --slds-c-datatable-header-color-background: #f8fafc;
+    --slds-c-datatable-header-text-color: #334155;
+    --slds-c-datatable-header-text-color-hover: #0f172a;
+    --slds-c-datatable-color-background-row-hover: #f1f5f9;
+    --slds-c-datatable-row-color-background: #ffffff;
+    --slds-c-datatable-row-border-color: #e2e8f0;
+}
+
+/* Premium card layout wrapper */
+.custom-datatable-card {
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    background: #ffffff;
+    transition: box-shadow 0.3s ease;
+}
+
+.custom-datatable-card:hover {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Sleek gradient card header */
+.header-container {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.card-title {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+}
+
+.title-icon {
+    --sds-c-icon-color-background: #2563eb;
+    border-radius: 6px;
+}
+
+/* Search and actions alignment */
+.actions-container {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.search-export-bar {
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.search-input-wrapper {
+    min-width: 280px;
+}
+
+.search-field {
+    --slds-c-input-color-border: #cbd5e1;
+    --slds-c-input-radius-border: 8px;
+    transition: transform 0.2s ease;
+}
+
+.search-field:focus-within {
+    transform: scale(1.02);
+}
+
+.export-btn {
+    --slds-c-button-brand-color-background: #2563eb;
+    --slds-c-button-brand-color-background-hover: #1d4ed8;
+    --slds-c-button-radius-border: 8px;
+    font-weight: 600;
+}
+
+/* Datatable frame layout */
+.card-body-container {
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+.datatable-wrapper {
+    overflow-x: auto;
+    position: relative;
+}
+
+/* Spinner glass effect */
+.spinner-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99;
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(3px);
+}
+
+/* Customized Alert */
+.alert-container {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+/* No records found graphic style */
+.empty-state-container {
+    text-align: center;
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    margin: 1.5rem;
+    padding: 3.5rem 1.5rem;
+}
+
+.empty-icon {
+    --sds-c-icon-color-foreground: #64748b;
+}
+
+.empty-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #334155;
+}
+
+.empty-subtitle {
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+/* Footer layout & pagination styling */
+.footer-container {
+    border-top: 1px solid #e2e8f0;
+    padding: 1rem 1.5rem;
+    background: #ffffff;
+}
+
+.pagination-bar {
+    width: 100%;
+}
+
+.pagination-summary {
+    color: #475569;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.page-size-selector {
+    display: inline-flex;
+    align-items: center;
+}
+
+.size-label {
+    font-size: 0.875rem;
+    color: #475569;
+    font-weight: 500;
+}
+
+.size-select {
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    padding: 0.25rem 1.75rem 0.25rem 0.5rem;
+    height: auto;
+    font-size: 0.875rem;
+    cursor: pointer;
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.size-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    outline: none;
+}
+
+.pagination-navigation {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.page-info {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 0.875rem;
+}
+
+.nav-btn {
+    --slds-c-button-radius-border: 6px;
+}
